@@ -96,44 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* =====================================================
-     4. PARALLAX HEADER — lapisan dekoratif bereaksi ke scroll
-  ===================================================== */
-  const parallaxItems = document.querySelectorAll('#parallaxField [data-speed]');
-  const hero = document.querySelector('.hero');
-
-  function updateScrollParallax(){
-    const scrollY = window.scrollY;
-    if (scrollY > window.innerHeight * 1.2) return; // hemat kalkulasi di luar hero
-    parallaxItems.forEach(item => {
-      const speed = parseFloat(item.dataset.speed);
-      item.style.transform = `translateY(${scrollY * speed}px)`;
-    });
-  }
-  window.addEventListener('scroll', updateScrollParallax, { passive: true });
-  updateScrollParallax();
-
-  /* =====================================================
-     5. PARALLAX FOTO PROFIL — mengikuti gerakan kursor
-  ===================================================== */
-  const photoWrap = document.getElementById('photoWrap');
-
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width - 0.5;   // -0.5 -> 0.5
-      const relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-      photoWrap.style.transform =
-        `translate(${relX * 18}px, ${relY * 18}px) rotate(${relX * 4}deg)`;
-    });
-
-    hero.addEventListener('mouseleave', () => {
-      photoWrap.style.transform = 'translate(0,0) rotate(0deg)';
-    });
-  }
-
-  /* =====================================================
-     6. REVEAL ON SCROLL — elemen muncul halus saat terlihat
+     4. REVEAL ON SCROLL — elemen muncul halus saat terlihat
   ===================================================== */
   const revealEls = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries) => {
