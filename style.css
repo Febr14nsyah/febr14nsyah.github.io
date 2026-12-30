@@ -154,6 +154,7 @@ a:focus-visible, button:focus-visible{
 .nav-burger:hover{ background: rgba(243,238,227,0.06); }
 .nav-burger span{
   position: absolute;
+  top:20px;
   left: 9px;
   width: 22px; height: 2px;
   background: var(--text);
