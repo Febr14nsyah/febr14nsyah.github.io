@@ -13,8 +13,26 @@ document.addEventListener('DOMContentLoaded', () => {
   onScrollNav();
   window.addEventListener('scroll', onScrollNav, { passive: true });
 
+  function setMenu(open){
+    navLinksWrap.classList.toggle('open', open);
+    navBurger.setAttribute('aria-expanded', String(open));
+    navBurger.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  }
+
   navBurger.addEventListener('click', () => {
-    navLinksWrap.classList.toggle('open');
+    setMenu(!navLinksWrap.classList.contains('open'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!navLinksWrap.contains(e.target) && !navBurger.contains(e.target)) setMenu(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) setMenu(false);
   });
 
   /* =====================================================
@@ -47,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navLinks.forEach(l => l.classList.remove('active'));
       link.classList.add('active');
       moveIndicatorTo(link);
-      navLinksWrap.classList.remove('open');
+      setMenu(false);
     });
   });
 
